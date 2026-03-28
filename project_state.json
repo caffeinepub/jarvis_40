@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "A mobile AI assistant app named Jarvis that can have intelligent conversations (text chat and voice), has broad general knowledge, and engages in casual/random talk similar to Gemini AI.",
+  "architectural_notes": [
+    "Mobile app (iOS/Android) named Jarvis",
+    "Integrate LLM API (e.g., Gemini or OpenAI) for knowledge and conversational capabilities",
+    "Voice layer: speech-to-text (STT) and text-to-speech (TTS) integration"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Futuristic circular AI avatar logo with glowing cyan ring and stylized 'J' letter on dark background, suitable as app icon (jarvis-icon.dim_512x512.png)\n- Dark sci-fi HUD splash screen background with subtle grid lines and faint neon cyan circuit patterns (jarvis-bg.dim_1080x1920.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-text-chat-interface-where-the-user-can-type-messages-and-receive-conversational-ai-like-responses-the-chat-should-display-a-message-thread-with-user-messages-and-jarvis-responses-support-casual-random-conversation-topics-and-simulate-broad-general-knowledge-replies-using-a-rule-based-or-pattern-matching-response-engine-stored-on-the-backend",
+      "title": "Create a text chat interface where the user can type messages and receive conversational AI-like responses. The chat should display a message thread with user messages and Jarvis responses, support casual/random conversation topics, and simulate broad general knowledge replies using a rule-based or pattern-matching response engine stored on the backend.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-voice-input-using-the-browser-s-web-speech-api-speechrecognition-so-the-user-can-speak-to-jarvis-instead-of-typing-implement-voice-output-using-the-browser-s-speechsynthesis-api-so-jarvis-reads-responses-aloud-provide-a-microphone-button-to-start-stop-voice-input-and-a-speaker-toggle-to-enable-disable-voice-output",
+      "title": "Implement voice input using the browser's Web Speech API (SpeechRecognition) so the user can speak to Jarvis instead of typing. Implement voice output using the browser's SpeechSynthesis API so Jarvis reads responses aloud. Provide a microphone button to start/stop voice input and a speaker toggle to enable/disable voice output.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-a-sleek-futuristic-dark-theme-visual-style-inspired-by-sci-fi-ai-interfaces-think-hud-displays-deep-black-dark-navy-backgrounds-neon-cyan-or-green-accent-colors-monospace-or-tech-style-typography-apply-this-theme-consistently-across-all-ui-elements-including-the-chat-window-message-bubbles-input-bar-and-voice-controls-the-app-header-should-prominently-display-the-name-jarvis",
+      "title": "Design a sleek, futuristic dark-theme visual style inspired by sci-fi AI interfaces (think HUD displays, deep black/dark navy backgrounds, neon cyan or green accent colors, monospace or tech-style typography). Apply this theme consistently across all UI elements including the chat window, message bubbles, input bar, and voice controls. The app header should prominently display the name 'JARVIS'.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-make-the-app-mobile-responsive-so-it-functions-well-as-a-full-screen-mobile-web-app-add-a-web-app-manifest-manifest-json-with-the-app-name-jarvis-appropriate-icons-and-display-mode-set-to-standalone-so-users-can-add-it-to-their-phone-s-home-screen-and-use-it-like-a-native-app",
+      "title": "Make the app mobile-responsive so it functions well as a full-screen mobile web app. Add a web app manifest (manifest.json) with the app name 'Jarvis', appropriate icons, and display mode set to 'standalone' so users can add it to their phone's home screen and use it like a native app.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Text chat interface for conversational AI interactions",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Voice input and output (speech-to-text and text-to-speech) for hands-free interaction",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "AI with broad general knowledge capable of answering a wide range of questions",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Casual and random conversation mode similar to Gemini AI personality",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Build a backend knowledge and response engine in Motoko that stores a set of topic categories (general knowledge, science, history, tech, entertainment, casual chat) and returns contextually relevant responses based on keyword matching in the user's message. Include a variety of casual/random conversation responses to simulate personality similar to a general-purpose AI assistant.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Jarvis",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

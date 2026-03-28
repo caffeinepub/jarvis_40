@@ -1,0 +1,169 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Jarvis AI Chat & Voice Assistant App",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create a text chat interface where the user can type messages and receive conversational AI-like responses with message thread display and conversation history",
+      "acceptanceCriteria": [
+        "User can type a message and press Send or hit Enter to submit",
+        "Jarvis response appears in the chat thread below the user message",
+        "Chat history is scrollable and shows timestamps",
+        "Jarvis can respond to casual/random topics like greetings, jokes, trivia, and general questions",
+        "Conversation history is persisted on the backend per session"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Chat.tsx",
+          "operation": "create",
+          "description": "Create the main chat page component with message thread display, scrollable message list, input field, and send button. Include state management for message history and loading states. Call backend.sendMessage() to submit user messages and display returned Jarvis responses. Show timestamps for each message pair. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/MessageBubble.tsx",
+          "operation": "create",
+          "description": "Create a message bubble component that displays user messages and Jarvis responses with distinct styling for each sender. Include timestamp display and apply theme-appropriate styling."
+        },
+        {
+          "path": "frontend/src/components/ChatInput.tsx",
+          "operation": "create",
+          "description": "Create the chat input component with a text input field and send button. Handle Enter key submission. Emit events to parent component when user sends a message."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Chat page into the main App component as the primary view. Remove any placeholder content and render the Chat component."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement voice input using Web Speech API SpeechRecognition and voice output using SpeechSynthesis API with microphone button and speaker toggle",
+      "acceptanceCriteria": [
+        "A microphone button is visible in the chat UI",
+        "Pressing the microphone button starts voice recognition and transcribes speech to the input field",
+        "After Jarvis responds, the response is read aloud via text-to-speech",
+        "A speaker toggle button allows the user to mute/unmute voice output",
+        "Visual indicator shows when voice recognition is active"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useSpeechRecognition.ts",
+          "operation": "create",
+          "description": "Create a custom hook that wraps the browser's Web Speech API SpeechRecognition interface. Expose methods to start/stop recognition, return transcribed text, and provide recognition status (listening/idle). Handle browser compatibility checks."
+        },
+        {
+          "path": "frontend/src/hooks/useSpeechSynthesis.ts",
+          "operation": "create",
+          "description": "Create a custom hook that wraps the browser's SpeechSynthesis API. Expose a method to speak text aloud and manage mute/unmute state. Include pause/resume capabilities if speech is interrupted."
+        },
+        {
+          "path": "frontend/src/components/VoiceControls.tsx",
+          "operation": "create",
+          "description": "Create a voice controls component with a microphone button and speaker toggle button. Use useSpeechRecognition and useSpeechSynthesis hooks. Display a visual indicator when voice recognition is active. Pass transcribed text to parent chat component and invoke text-to-speech when Jarvis responds."
+        },
+        {
+          "path": "frontend/src/components/ChatInput.tsx",
+          "operation": "modify",
+          "description": "Integrate the VoiceControls component into the ChatInput component. When voice recognition transcribes text, populate the input field. Allow the user to edit transcribed text before sending."
+        },
+        {
+          "path": "frontend/src/pages/Chat.tsx",
+          "operation": "modify",
+          "description": "After receiving a Jarvis response from the backend, trigger text-to-speech via the useSpeechSynthesis hook if voice output is enabled. Ensure the speaker toggle state is respected."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Design a sleek, futuristic dark-theme visual style with deep black/dark navy backgrounds, neon cyan or green accents, tech-style typography, and prominently display 'JARVIS' in the app header",
+      "acceptanceCriteria": [
+        "App header displays 'JARVIS' in a styled tech font",
+        "Background is dark (near-black or dark navy)",
+        "Accent colors are neon cyan or green used for highlights, borders, and active states",
+        "User message bubbles are visually distinct from Jarvis response bubbles",
+        "All interactive elements (buttons, input field) follow the futuristic theme"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles to apply a dark theme with near-black or dark navy background color. Define CSS custom properties for neon cyan and green accent colors. Set base font to a monospace or tech-style typography. Apply theme colors to body and root elements."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom colors for dark backgrounds (near-black, dark navy) and neon accents (cyan, green). Add custom font family for tech-style typography if needed."
+        },
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "create",
+          "description": "Create a header component that prominently displays 'JARVIS' in a large, styled tech font with neon accent color. Use the generated jarvis-icon.dim_512x512.png from frontend/public/assets/generated/jarvis-icon.dim_512x512.png as a logo alongside the text."
+        },
+        {
+          "path": "frontend/src/components/MessageBubble.tsx",
+          "operation": "modify",
+          "description": "Apply distinct styling to user message bubbles versus Jarvis response bubbles. Use neon cyan or green borders/backgrounds for Jarvis bubbles, and a contrasting dark style for user bubbles. Ensure text is readable on dark backgrounds."
+        },
+        {
+          "path": "frontend/src/components/ChatInput.tsx",
+          "operation": "modify",
+          "description": "Style the input field and send button with dark backgrounds, neon accent borders on focus/hover, and tech-style typography. Ensure interactive elements meet the futuristic theme."
+        },
+        {
+          "path": "frontend/src/components/VoiceControls.tsx",
+          "operation": "modify",
+          "description": "Style microphone and speaker toggle buttons with neon accent colors for active states and dark backgrounds. Use icons or SVG graphics that match the sci-fi aesthetic."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Header component into the main App layout at the top. Ensure the overall layout uses the dark theme background and applies consistent spacing and styling."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Make the app mobile-responsive and add a web app manifest with name 'Jarvis', icons, and standalone display mode for home screen installation",
+      "acceptanceCriteria": [
+        "manifest.json exists in the frontend public directory with name 'Jarvis', short_name 'Jarvis', display: standalone, and theme/background colors matching the dark theme",
+        "App layout is fully usable on mobile screen sizes (320px–430px width)",
+        "Chat input and send button are accessible above the mobile keyboard",
+        "Touch targets for buttons are at least 44x44px",
+        "App can be added to home screen on Android and iOS browsers"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/manifest.json",
+          "operation": "create",
+          "description": "Create a web app manifest.json with name 'Jarvis', short_name 'Jarvis', display set to 'standalone', start_url '/', theme_color and background_color matching the dark theme (near-black or dark navy). Include icons array with the generated jarvis-icon.dim_512x512.png from frontend/public/assets/generated/jarvis-icon.dim_512x512.png at sizes 192x192 and 512x512."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Add a link tag in the <head> section referencing /manifest.json. Add meta tags for mobile viewport, theme-color, and apple-mobile-web-app-capable to enable PWA features on iOS."
+        },
+        {
+          "path": "frontend/src/pages/Chat.tsx",
+          "operation": "modify",
+          "description": "Apply responsive layout using flexbox or grid so the chat message list, input field, and controls stack properly on mobile screen sizes (320px–430px width). Ensure the input bar is fixed at the bottom and accessible above the mobile keyboard. Use CSS media queries or Tailwind responsive utilities."
+        },
+        {
+          "path": "frontend/src/components/ChatInput.tsx",
+          "operation": "modify",
+          "description": "Ensure the input field and buttons have minimum touch target sizes of 44x44px. Apply responsive padding and sizing for mobile screens."
+        },
+        {
+          "path": "frontend/src/components/VoiceControls.tsx",
+          "operation": "modify",
+          "description": "Ensure microphone and speaker buttons have minimum touch target sizes of 44x44px and are easily tappable on mobile devices."
+        },
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "modify",
+          "description": "Make the header responsive so the 'JARVIS' branding and logo display correctly on mobile screen widths. Use responsive font sizes and spacing."
+        }
+      ]
+    }
+  ]
+}

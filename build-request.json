@@ -1,0 +1,126 @@
+{
+  "kind": "build_request",
+  "title": "Jarvis AI Chat & Voice Assistant App",
+  "projectName": "Jarvis AI",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a text chat interface where the user can type messages and receive conversational AI-like responses. The chat should display a message thread with user messages and Jarvis responses, support casual/random conversation topics, and simulate broad general knowledge replies using a rule-based or pattern-matching response engine stored on the backend.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "full knowledge as well as random talk with me like Gemini on chat"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can type a message and press Send or hit Enter to submit",
+        "Jarvis response appears in the chat thread below the user message",
+        "Chat history is scrollable and shows timestamps",
+        "Jarvis can respond to casual/random topics like greetings, jokes, trivia, and general questions",
+        "Conversation history is persisted on the backend per session"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement voice input using the browser's Web Speech API (SpeechRecognition) so the user can speak to Jarvis instead of typing. Implement voice output using the browser's SpeechSynthesis API so Jarvis reads responses aloud. Provide a microphone button to start/stop voice input and a speaker toggle to enable/disable voice output.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "voice"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A microphone button is visible in the chat UI",
+        "Pressing the microphone button starts voice recognition and transcribes speech to the input field",
+        "After Jarvis responds, the response is read aloud via text-to-speech",
+        "A speaker toggle button allows the user to mute/unmute voice output",
+        "Visual indicator shows when voice recognition is active"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build a backend knowledge and response engine in Motoko that stores a set of topic categories (general knowledge, science, history, tech, entertainment, casual chat) and returns contextually relevant responses based on keyword matching in the user's message. Include a variety of casual/random conversation responses to simulate personality similar to a general-purpose AI assistant.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "full knowledge as well as random talk with me like Gemini"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes a query function that accepts a user message string and returns a Jarvis response string",
+        "Responses cover at minimum: greetings, farewells, jokes, trivia facts, tech questions, and casual small talk",
+        "Unknown or unmatched queries return a friendly fallback response",
+        "Conversation messages are stored and retrievable as a history list"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Design a sleek, futuristic dark-theme visual style inspired by sci-fi AI interfaces (think HUD displays, deep black/dark navy backgrounds, neon cyan or green accent colors, monospace or tech-style typography). Apply this theme consistently across all UI elements including the chat window, message bubbles, input bar, and voice controls. The app header should prominently display the name 'JARVIS'.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "named jarvis"
+        ]
+      },
+      "acceptanceCriteria": [
+        "App header displays 'JARVIS' in a styled tech font",
+        "Background is dark (near-black or dark navy)",
+        "Accent colors are neon cyan or green used for highlights, borders, and active states",
+        "User message bubbles are visually distinct from Jarvis response bubbles",
+        "All interactive elements (buttons, input field) follow the futuristic theme"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Make the app mobile-responsive so it functions well as a full-screen mobile web app. Add a web app manifest (manifest.json) with the app name 'Jarvis', appropriate icons, and display mode set to 'standalone' so users can add it to their phone's home screen and use it like a native app.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "become a app in my phone named jarvis"
+        ]
+      },
+      "acceptanceCriteria": [
+        "manifest.json exists in the frontend public directory with name 'Jarvis', short_name 'Jarvis', display: standalone, and theme/background colors matching the dark theme",
+        "App layout is fully usable on mobile screen sizes (320px–430px width)",
+        "Chat input and send button are accessible above the mobile keyboard",
+        "Touch targets for buttons are at least 44x44px",
+        "App can be added to home screen on Android and iOS browsers"
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not integrate external AI APIs (OpenAI, Gemini, Anthropic) — all response logic must be self-contained in the Motoko backend",
+    "Voice features must use only native browser Web Speech API — no third-party voice services",
+    "Do not modify any files listed in frontend.immutablePaths"
+  ],
+  "nonGoals": [
+    "Real-time AI inference or large language model integration",
+    "User account creation or authentication",
+    "Multi-user chat or shared conversations",
+    "Native mobile app build (iOS/Android APK) — only a PWA/home screen shortcut is in scope",
+    "Image or file uploads in chat"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Futuristic circular AI avatar logo with glowing cyan ring and stylized 'J' letter on dark background, suitable as app icon (jarvis-icon.dim_512x512.png)",
+      "Dark sci-fi HUD splash screen background with subtle grid lines and faint neon cyan circuit patterns (jarvis-bg.dim_1080x1920.png)"
+    ],
+    "edits": []
+  }
+}

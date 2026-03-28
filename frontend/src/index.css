@@ -1,0 +1,469 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Share+Tech+Mono&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Jarvis Dark Theme - OKLCH */
+    --background: 0.08 0.01 240;
+    --foreground: 0.92 0.02 200;
+    --card: 0.11 0.015 240;
+    --card-foreground: 0.92 0.02 200;
+    --popover: 0.13 0.015 240;
+    --popover-foreground: 0.92 0.02 200;
+    --primary: 0.85 0.18 195;
+    --primary-foreground: 0.08 0.01 240;
+    --secondary: 0.15 0.02 240;
+    --secondary-foreground: 0.85 0.18 195;
+    --muted: 0.14 0.015 240;
+    --muted-foreground: 0.55 0.04 220;
+    --accent: 0.75 0.22 145;
+    --accent-foreground: 0.08 0.01 240;
+    --destructive: 0.65 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.22 0.04 220;
+    --input: 0.16 0.02 230;
+    --ring: 0.75 0.18 195;
+
+    /* Chart colors */
+    --chart-1: 0.75 0.18 195;
+    --chart-2: 0.75 0.22 145;
+    --chart-3: 0.65 0.2 270;
+    --chart-4: 0.7 0.2 60;
+    --chart-5: 0.65 0.22 25;
+
+    /* Sidebar */
+    --sidebar: 0.1 0.015 240;
+    --sidebar-foreground: 0.92 0.02 200;
+    --sidebar-primary: 0.75 0.18 195;
+    --sidebar-primary-foreground: 0.08 0.01 240;
+    --sidebar-accent: 0.15 0.02 240;
+    --sidebar-accent-foreground: 0.85 0.18 195;
+    --sidebar-border: 0.22 0.04 220;
+    --sidebar-ring: 0.75 0.18 195;
+
+    /* Custom Jarvis tokens */
+    --neon-cyan: oklch(0.85 0.18 195);
+    --neon-green: oklch(0.82 0.22 145);
+    --neon-cyan-dim: oklch(0.65 0.14 195);
+    --jarvis-surface: oklch(0.13 0.02 240);
+    --jarvis-surface-2: oklch(0.16 0.025 240);
+    --user-bubble-bg: oklch(0.17 0.04 145);
+    --jarvis-bubble-bg: oklch(0.12 0.03 195);
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html, body, #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  body {
+    background-color: oklch(0.08 0.01 240);
+    color: oklch(0.92 0.02 200);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  /* ── App Layout ── */
+  .jarvis-app {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    width: 100%;
+    max-width: 768px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ── Background ── */
+  .jarvis-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, oklch(0.18 0.06 195 / 0.3), transparent),
+      radial-gradient(ellipse 60% 40% at 80% 100%, oklch(0.15 0.05 145 / 0.2), transparent),
+      oklch(0.08 0.01 240);
+    background-image: url('/assets/generated/jarvis-bg.dim_1080x1920.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.15;
+  }
+
+  .jarvis-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, oklch(0.18 0.06 195 / 0.4), transparent),
+      radial-gradient(ellipse 60% 40% at 80% 100%, oklch(0.15 0.05 145 / 0.25), transparent),
+      oklch(0.08 0.01 240 / 0.85);
+  }
+
+  /* ── Header ── */
+  .jarvis-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1.25rem;
+    background: oklch(0.1 0.02 240 / 0.95);
+    border-bottom: 1px solid oklch(0.85 0.18 195 / 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    flex-shrink: 0;
+    box-shadow: 0 1px 20px oklch(0.85 0.18 195 / 0.08);
+    z-index: 10;
+  }
+
+  .jarvis-logo-ring {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid oklch(0.85 0.18 195 / 0.6);
+    box-shadow: 0 0 12px oklch(0.85 0.18 195 / 0.4), inset 0 0 8px oklch(0.85 0.18 195 / 0.1);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .jarvis-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .jarvis-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: 0.25em;
+    color: oklch(0.85 0.18 195);
+    text-shadow: 0 0 20px oklch(0.85 0.18 195 / 0.6), 0 0 40px oklch(0.85 0.18 195 / 0.3);
+    line-height: 1;
+  }
+
+  .jarvis-subtitle {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: oklch(0.55 0.04 220);
+    margin-top: 2px;
+  }
+
+  .jarvis-status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  .jarvis-pulse {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: oklch(0.85 0.18 195);
+    box-shadow: 0 0 8px oklch(0.85 0.18 195 / 0.8);
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 1; box-shadow: 0 0 8px oklch(0.85 0.18 195 / 0.8); }
+    50% { opacity: 0.5; box-shadow: 0 0 4px oklch(0.85 0.18 195 / 0.4); }
+  }
+
+  /* ── Main Chat Area ── */
+  .jarvis-main {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .jarvis-scroll-area {
+    height: 100%;
+    width: 100%;
+  }
+
+  .jarvis-messages {
+    padding: 1.25rem 1rem 0.5rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+
+  .jarvis-empty-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1rem;
+    opacity: 0.6;
+  }
+
+  /* ── Message Bubbles ── */
+  .jarvis-bubble {
+    background: oklch(0.12 0.03 195 / 0.8);
+    border: 1px solid oklch(0.85 0.18 195 / 0.25);
+    color: oklch(0.9 0.04 200);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    box-shadow: 0 0 16px oklch(0.85 0.18 195 / 0.08), inset 0 1px 0 oklch(0.85 0.18 195 / 0.1);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .user-bubble {
+    background: oklch(0.17 0.04 145 / 0.8);
+    border: 1px solid oklch(0.82 0.22 145 / 0.3);
+    color: oklch(0.92 0.04 160);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    box-shadow: 0 0 16px oklch(0.82 0.22 145 / 0.08), inset 0 1px 0 oklch(0.82 0.22 145 / 0.1);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  /* ── Typing Indicator ── */
+  .jarvis-typing-dots {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    height: 20px;
+  }
+
+  .jarvis-typing-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: oklch(0.85 0.18 195 / 0.7);
+    animation: typing-bounce 1.4s ease-in-out infinite;
+  }
+
+  .jarvis-typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .jarvis-typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes typing-bounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30% { transform: translateY(-6px); opacity: 1; }
+  }
+
+  /* ── Input Bar ── */
+  .jarvis-input-bar {
+    padding: 0.75rem 1rem;
+    background: oklch(0.1 0.02 240 / 0.95);
+    border-top: 1px solid oklch(0.85 0.18 195 / 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    flex-shrink: 0;
+    z-index: 10;
+  }
+
+  .jarvis-input-container {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.5rem;
+    background: oklch(0.13 0.025 235 / 0.9);
+    border: 1px solid oklch(0.85 0.18 195 / 0.2);
+    border-radius: 1rem;
+    padding: 0.5rem 0.5rem 0.5rem 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .jarvis-input-container:focus-within {
+    border-color: oklch(0.85 0.18 195 / 0.5);
+    box-shadow: 0 0 20px oklch(0.85 0.18 195 / 0.12);
+  }
+
+  .jarvis-textarea {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    resize: none;
+    color: oklch(0.92 0.02 200);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    min-height: 24px;
+    max-height: 120px;
+    overflow-y: auto;
+    padding: 0;
+  }
+
+  .jarvis-textarea::placeholder {
+    color: oklch(0.45 0.03 220);
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  .jarvis-textarea:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* ── Send Button ── */
+  .jarvis-send-btn {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px;
+    min-height: 40px;
+    border-radius: 0.75rem !important;
+    background: oklch(0.85 0.18 195 / 0.15) !important;
+    border: 1px solid oklch(0.85 0.18 195 / 0.4) !important;
+    color: oklch(0.85 0.18 195) !important;
+    transition: all 0.2s ease !important;
+    flex-shrink: 0;
+  }
+
+  .jarvis-send-btn:hover:not(:disabled) {
+    background: oklch(0.85 0.18 195 / 0.25) !important;
+    box-shadow: 0 0 16px oklch(0.85 0.18 195 / 0.3) !important;
+  }
+
+  .jarvis-send-btn:disabled {
+    opacity: 0.3 !important;
+    cursor: not-allowed !important;
+  }
+
+  /* ── Voice Buttons ── */
+  .jarvis-voice-btn {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px;
+    min-height: 40px;
+    border-radius: 0.75rem !important;
+    background: transparent !important;
+    border: 1px solid oklch(0.85 0.18 195 / 0.15) !important;
+    color: oklch(0.55 0.04 220) !important;
+    transition: all 0.2s ease !important;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .jarvis-voice-btn:hover {
+    background: oklch(0.85 0.18 195 / 0.08) !important;
+    border-color: oklch(0.85 0.18 195 / 0.3) !important;
+  }
+
+  .jarvis-voice-btn--active {
+    background: oklch(0.85 0.18 195 / 0.15) !important;
+    border-color: oklch(0.85 0.18 195 / 0.6) !important;
+    box-shadow: 0 0 16px oklch(0.85 0.18 195 / 0.3) !important;
+    animation: mic-pulse 1.5s ease-in-out infinite;
+  }
+
+  .jarvis-voice-btn--speaking {
+    background: oklch(0.82 0.22 145 / 0.1) !important;
+    border-color: oklch(0.82 0.22 145 / 0.4) !important;
+  }
+
+  @keyframes mic-pulse {
+    0%, 100% { box-shadow: 0 0 8px oklch(0.85 0.18 195 / 0.3); }
+    50% { box-shadow: 0 0 20px oklch(0.85 0.18 195 / 0.6); }
+  }
+
+  .jarvis-mic-ring {
+    position: absolute;
+    inset: -4px;
+    border-radius: 1rem;
+    border: 2px solid oklch(0.85 0.18 195 / 0.4);
+    animation: ring-expand 1.5s ease-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes ring-expand {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(1.4); opacity: 0; }
+  }
+
+  /* ── Spinner ── */
+  .jarvis-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid oklch(0.85 0.18 195 / 0.3);
+    border-top-color: oklch(0.85 0.18 195);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* ── Footer ── */
+  .jarvis-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.4rem 1.25rem;
+    background: oklch(0.09 0.015 240 / 0.9);
+    border-top: 1px solid oklch(0.85 0.18 195 / 0.08);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: oklch(0.4 0.03 220);
+    flex-shrink: 0;
+  }
+
+  /* ── Scrollbar ── */
+  .jarvis-scroll-area [data-radix-scroll-area-viewport] {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(0.85 0.18 195 / 0.2) transparent;
+  }
+
+  .jarvis-scroll-area [data-radix-scroll-area-viewport]::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .jarvis-scroll-area [data-radix-scroll-area-viewport]::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .jarvis-scroll-area [data-radix-scroll-area-viewport]::-webkit-scrollbar-thumb {
+    background: oklch(0.85 0.18 195 / 0.2);
+    border-radius: 2px;
+  }
+}
+
+/* ── Utility classes for Tailwind ── */
+.text-neon-cyan {
+  color: oklch(0.85 0.18 195);
+}
+
+.text-neon-green {
+  color: oklch(0.82 0.22 145);
+}
+
+.bg-jarvis-surface {
+  background-color: oklch(0.13 0.02 240);
+}
+
+.bg-user-bubble {
+  background-color: oklch(0.17 0.04 145 / 0.8);
+}
+
+.border-neon-cyan\/40 {
+  border-color: oklch(0.85 0.18 195 / 0.4);
+}
+
+.border-neon-green\/40 {
+  border-color: oklch(0.82 0.22 145 / 0.4);
+}

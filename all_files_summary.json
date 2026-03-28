@@ -1,0 +1,23 @@
+{
+  "backend/main.mo": "Motoko actor implementing a JARVIS chat backend with rule-based pattern-matching response generation, message storage in a Map, and conversation history in a List.",
+  "feature_evidence.json": "Feature evidence report mapping implemented features (chat interface, voice I/O, dark theme) to their source files, components, and test IDs with confidence ratings.",
+  "frontend-file-summaries.txt": "JSON dictionary providing one-line descriptions of each frontend source file for build planning and documentation reference.",
+  "frontend/index.css": "Tailwind base stylesheet defining OKLCH CSS custom property color tokens for both light and dark themes used across the app.",
+  "frontend/index.html": "HTML entry point with PWA meta tags, manifest link, Apple touch icon, and mobile viewport configuration for the JARVIS app.",
+  "frontend/public/manifest.json": "PWA web app manifest defining the Jarvis app name, standalone display mode, dark theme colors, and icon references for home screen installation.",
+  "frontend/src/App.tsx": "Root React component that wraps the ChatPage with a configured React Query provider for data fetching and caching.",
+  "frontend/src/components/ChatInput.tsx": "Auto-resizing textarea input component with send button, Enter-to-send support, voice controls integration, and futuristic dark theme styling.",
+  "frontend/src/components/Header.tsx": "Futuristic JARVIS header displaying the app logo, title with Orbitron font, and an animated neon cyan pulse status indicator.",
+  "frontend/src/components/MessageBubble.tsx": "Message bubble component rendering user (neon green) and Jarvis (neon cyan) messages with avatar icons and relative timestamps.",
+  "frontend/src/components/VoiceControls.tsx": "Voice controls component providing a microphone button for speech-to-text input and a speaker toggle for text-to-speech output with animated active states.",
+  "frontend/src/hooks/useActor.ts": "Creates and caches an ICP backend actor (anonymous or authenticated) using React Query, and invalidates dependent queries whenever the actor changes due to identity updates.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides an Internet Identity authentication context with login/logout functionality via DFINITY's AuthClient, exposing identity state and status through a React context and hook.",
+  "frontend/src/hooks/useQueries.ts": "Defines React Query hooks for sending messages and fetching all messages or conversation pairs from the backend actor.",
+  "frontend/src/hooks/useSpeechRecognition.ts": "Wraps the browser Web Speech API to provide speech-to-text functionality with start/stop controls, transcript state, and support detection.",
+  "frontend/src/hooks/useSpeechSynthesis.ts": "Wraps the browser SpeechSynthesis API to provide text-to-speech with speak/stop controls, speaking state, and a mute toggle.",
+  "frontend/src/index.css": "Defines global styles, Tailwind imports, OKLCH-based CSS custom properties for a Jarvis dark theme, and reusable component classes for the app layout, background, header, and chat UI.",
+  "frontend/src/main.tsx": "Entry point that renders the React app wrapped with QueryClientProvider and InternetIdentityProvider.",
+  "frontend/src/pages/Chat.tsx": "Main chat page component that manages local message state, sends user messages to the backend via mutation, displays conversation bubbles, and optionally speaks JARVIS responses using speech synthesis.",
+  "frontend/tailwind.config.js": "Tailwind CSS configuration for the Jarvis frontend, extending the theme with custom futuristic colors (neon cyan/green, jarvis surfaces), fonts (Orbitron, Share Tech Mono), neon box shadows, and plugins for typography, container queries, and animations.",
+  "project_state.json": "Project state manifest (version 3) describing the Jarvis mobile AI assistant app, including its architectural notes, existing implemented features (text chat, voice I/O, dark sci-fi UI, PWA manifest), image requirements, and known issues."
+}

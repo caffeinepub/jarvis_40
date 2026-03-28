@@ -1,0 +1,15 @@
+{
+  "frontend/src/App.tsx": "Root app component that wraps the Chat page with React Query provider for state management.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations — sendMessage mutation, getAllMessages query, and getConversation query with proper cache invalidation.",
+  "frontend/src/hooks/useSpeechRecognition.ts": "Custom hook wrapping the browser Web Speech API SpeechRecognition interface with start/stop controls, transcript state, and browser compatibility checks.",
+  "frontend/src/hooks/useSpeechSynthesis.ts": "Custom hook wrapping the browser SpeechSynthesis API with speak/stop methods, mute toggle, and speaking state tracking.",
+  "frontend/src/components/Header.tsx": "Futuristic JARVIS header with Orbitron font branding, logo ring with generated icon, animated pulse status indicator, and neon cyan glow effects.",
+  "frontend/src/components/MessageBubble.tsx": "Message bubble component with distinct styling for user (neon green) and Jarvis (neon cyan) messages, avatar icons, and relative timestamps.",
+  "frontend/src/components/ChatInput.tsx": "Auto-resizing textarea input with send button, voice controls integration, Enter-to-send support, and futuristic dark theme styling.",
+  "frontend/src/components/VoiceControls.tsx": "Voice controls component with microphone button (speech-to-text) and speaker toggle (text-to-speech), animated active states, and browser support detection.",
+  "frontend/src/pages/Chat.tsx": "Main chat page managing conversation state, backend message sending, voice output triggering, scrolling, typing indicator, and full app layout composition.",
+  "frontend/src/index.css": "Complete dark futuristic design system with OKLCH color tokens, Orbitron/Share Tech Mono fonts, neon cyan/green accents, animated components, and mobile-optimized layout.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with Orbitron/Share Tech Mono font families, Jarvis custom color tokens (neon-cyan, neon-green, jarvis-surface), and neon box-shadow utilities.",
+  "frontend/index.html": "HTML entry point with PWA meta tags, manifest link, Apple touch icon, theme-color, and mobile viewport configuration for home screen installation.",
+  "frontend/public/manifest.json": "PWA web app manifest with name \"Jarvis\", standalone display mode, dark theme colors, and icon references for home screen installation on Android and iOS."
+}
